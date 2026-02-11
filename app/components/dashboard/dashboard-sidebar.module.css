@@ -1,0 +1,64 @@
+.sider {
+  border-left: #504C4C 1px solid;
+}
+
+.menuTitle {
+  display: block;
+  padding: 10px 22px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #111;
+}
+
+.menu {
+  background: transparent;
+  border-inline-end: none;
+}
+
+.menu:global(.ant-menu),
+.menu:global(.ant-menu-inline),
+.menu:global(.ant-menu-root),
+.menu :global(.ant-menu-sub),
+.menu :global(.ant-menu-submenu > .ant-menu) {
+  background: transparent !important;
+  border-inline-end: 0 !important;
+  box-shadow: none !important;
+  padding: 20px;
+}
+
+.menu :global(.ant-menu-item)::after {
+  border-right: none !important;
+}
+
+/* Base item */
+.menu :global(.ant-menu-item) {
+  height: 44px;
+  line-height: 44px;
+  border-radius: 8px;
+  padding: 4px 12px;
+}
+
+/* Item */
+.menu :global(.ant-menu-item).menuItem {
+  height: 48px;
+  line-height: 48px;
+  border-radius: 6px;
+  margin: 12px 0px;
+  padding: 32px 24px;
+  font-weight: 600;
+  gap: 12px;
+  color: #504C4C;
+}
+
+/* Selected item */
+.menu :global(.ant-menu-item).menuItem:global(.ant-menu-item-selected) {
+  background: #2f54eb !important;
+  color: #fff !important;
+}
+
+/* Ensure icon + label turn white */
+.menu :global(.ant-menu-item).menuItem:global(.ant-menu-item-selected) :global(.anticon),
+.menu :global(.ant-menu-item).menuItem:global(.ant-menu-item-selected) :global(.ant-menu-title-content) {
+  color: #fff !important;
+}

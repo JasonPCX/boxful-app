@@ -1,0 +1,29 @@
+.container {
+  min-height: 100vh;
+  max-height: 100vh;
+}
+
+.contentSection {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background-color: #F5F3F5;
+}
+
+.formWrapper {
+  width: 100%;
+  max-width: 540px;
+}
+
+.imageSection {
+  flex: 1;
+  display: flex;
+}
+
+@media (max-width: 1024px) {
+  .imageSection {
+    display: none;
+  }
+}

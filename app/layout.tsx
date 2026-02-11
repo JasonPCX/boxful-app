@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Open_Sans } from "next/font/google";
+import { AntdRegistry } from "@ant-design/nextjs-registry";
+
 import "./globals.css";
+import AntConfigProvider from "./components/ant-config-provider";
+import { QueryProvider, AuthProvider } from "./components/providers";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -10,6 +14,12 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const openSans = Open_Sans({
+  variable: "--font-open-sans",
+  subsets: ["latin"],
+  weight: ["400", "600"],
 });
 
 export const metadata: Metadata = {
@@ -23,11 +33,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+    <html lang="es">
+      <body className={`${openSans.variable} antialiased`}>
+        <AntdRegistry>
+          <QueryProvider>
+            <AuthProvider>
+              <AntConfigProvider>{children}</AntConfigProvider>
+            </AuthProvider>
+          </QueryProvider>
+        </AntdRegistry>
       </body>
     </html>
   );
